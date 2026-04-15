@@ -15,10 +15,10 @@ export default function Hero() {
       <div className="w-full max-w-[1280px] mx-auto px-4 md:px-8 relative z-10 text-white">
         <div className="max-w-2xl mt-16 text-left">
           <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
-            Empowering Your Success
+            Digital Transformation for Modern Enterprises
           </h1>
-          <p className="text-xl text-slate-200 mb-10 w-fit">
-            We provide innovative solutions to help your business grow.
+          <p className="text-xl text-slate-200 mb-10 w-full max-w-2xl">
+            We replace outdated legacy systems with robust, scalable software ecosystems. Streamline your operations, automate complex workflows, and accelerate growth with our complete suite of IT, digital marketing, and strategic consulting platforms.
           </p>
           <div className="flex flex-col sm:flex-row items-start gap-4">
             <Link to="/get-started" className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded transition-colors shadow-lg shadow-blue-500/30 text-center w-full sm:w-auto">

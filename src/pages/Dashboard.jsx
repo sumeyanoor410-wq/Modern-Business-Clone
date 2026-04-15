@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
+import DashboardOverview from '../components/DashboardOverview';
 
 export default function Dashboard() {
-  const [activeTab, setActiveTab] = useState('contacts');
+  const [activeTab, setActiveTab] = useState('overview');
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -68,6 +69,7 @@ export default function Dashboard() {
   };
 
   const tabs = [
+    { id: 'overview', label: 'Executive Overview', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
     { id: 'contacts', label: 'General Contacts', icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
     { id: 'services', label: 'Service Inquiries', icon: 'M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
     { id: 'suites', label: 'Suite Requests', icon: 'M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z' },
@@ -143,14 +145,16 @@ export default function Dashboard() {
         {/* Dynamic Inner Layout */}
         <div className="flex-1 flex overflow-hidden">
           
-          {/* Table View */}
+          {activeTab === 'overview' ? (
+            <DashboardOverview onNavigate={(tabId) => setActiveTab(tabId)} />
+          ) : (
           <main className={`flex-1 overflow-x-hidden overflow-y-auto bg-slate-50 p-8 transition-all ${selectedLead ? 'hidden xl:block' : 'block'}`}>
             
             {/* Top Metrics Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
               <div className="bg-white p-6 rounded-2xl border border-slate-200 flex items-center justify-between shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)]">
                 <div>
-                  <h3 className="text-slate-500 font-bold text-xs mb-1 uppercase tracking-wider">Total Records</h3>
+                  <h3 className="text-slate-500 font-bold text-xs mb-1 uppercase tracking-wider">Module Records</h3>
                   <p className="text-3xl font-extrabold text-[#1a2f4c]">{data.length}</p>
                 </div>
                 <div className="w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-blue-500">
@@ -159,7 +163,7 @@ export default function Dashboard() {
               </div>
               <div className="bg-white p-6 rounded-2xl border border-slate-200 flex items-center justify-between shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)]">
                 <div>
-                  <h3 className="text-slate-500 font-bold text-xs mb-1 uppercase tracking-wider">Requires Action</h3>
+                  <h3 className="text-slate-500 font-bold text-xs mb-1 uppercase tracking-wider">Module Requires Action</h3>
                   <p className="text-3xl font-extrabold text-amber-500">
                     {data.filter(d => ['Unread', 'Pending', 'Needs Review'].includes(d.status)).length}
                   </p>
@@ -247,6 +251,7 @@ export default function Dashboard() {
               </div>
             </div>
           </main>
+          )}
 
           {/* Slide-over Detail Panel */}
           {selectedLead && (

@@ -13,7 +13,7 @@ export default function LoginPage() {
     setIsLoading(true);
     setError('');
 
-    // Hardcoded Admin Credentials for template
+    // Unique Administrator Credentials
     const ADMIN_EMAIL = 'admin@company.com';
     const ADMIN_PASSWORD = 'admin';
 

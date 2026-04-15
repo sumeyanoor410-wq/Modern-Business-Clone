@@ -15,9 +15,9 @@ export default function AboutPage() {
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-slate-900/90 to-slate-900/50"></div>
 
         <div className="w-full max-w-[1280px] mx-auto px-4 md:px-8 relative z-10 text-white text-center md:text-left">
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">About Our Company</h1>
+          <h1 className="text-4xl md:text-6xl font-bold mb-4">Behind The Platform</h1>
           <p className="text-lg md:text-xl text-slate-200 max-w-2xl">
-            Learn about our mission, our core values, and the dedicated people who make it all possible.
+            Discover how we engineer digital ecosystems. Learn about the team, the technology, and the core mission that drives us to eliminate legacy operations for our clients.
           </p>
         </div>
       </section>

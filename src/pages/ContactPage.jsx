@@ -97,11 +97,11 @@ export default function ContactPage() {
             <div className="mt-12 flex items-center justify-between border-t border-slate-100 pt-8">
                <div>
                   <p className="text-sm text-slate-500 font-medium">Direct Support line</p>
-                  <p className="text-lg font-bold text-[#1a2f4c]">+254 (123) 456-7890</p>
+                  <p className="text-lg font-bold text-[#1a2f4c]">+254724631727</p>
                </div>
                <div>
                   <p className="text-sm text-slate-500 font-medium">Email Inquiry</p>
-                  <p className="text-lg font-bold text-[#1a2f4c]">contact@modernbiz.com</p>
+                  <p className="text-lg font-bold text-[#1a2f4c]">Sowdasiman721@gmail.com</p>
                </div>
             </div>
           </div>

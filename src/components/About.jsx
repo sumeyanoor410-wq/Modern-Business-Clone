@@ -8,12 +8,15 @@ export default function About() {
           
           {/* Text Content */}
           <div className="w-full md:w-1/2">
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1a2f4c] mb-6">About Us</h2>
-            <p className="text-slate-600 text-lg leading-relaxed">
-              Committed to excellence, we strive to deliver the best
-              services to our clients. Our mission to drive success and
-              innovation through dedication and expertise.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold text-[#1a2f4c] mb-6">About Our Platform</h2>
+            <div className="text-slate-600 text-lg leading-relaxed space-y-4">
+              <p>
+                When you enter our ecosystem, you leave behind fragmented legacy processes. We exist to build and deploy state-of-the-art digital infrastructure for ambitious businesses.
+              </p>
+              <p>
+                From deploying secure IT architecture to managing your data and marketing strategy, our integrated platform acts as your digital operational hub. We actively eliminate organizational friction, ensuring your business workflows are as efficient, transparent, and scalable as possible without any unnecessary complexity.
+              </p>
+            </div>
           </div>
 
           {/* Image Content */}

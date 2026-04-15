@@ -130,5 +130,64 @@ export const api = {
     const db = getDb();
     if(db.newsletters) db.newsletters = db.newsletters.filter(n => n.id !== id);
     saveDb(db);
+  },
+
+  // --------- AGGREGATED DASHBOARD OVERVIEW ----------
+  async getDashboardOverview() {
+    await delay(400); // Simulate network load
+    const db = getDb();
+    
+    // Fallbacks just in case
+    const contacts = db.contactInquiries || [];
+    const services = db.serviceRequests || [];
+    const suites = db.suiteRequests || [];
+    const newsletters = db.newsletters || [];
+
+    // All unified items
+    const allItems = [
+      ...contacts.map(item => ({ ...item, type: 'contact' })),
+      ...services.map(item => ({ ...item, type: 'service' })),
+      ...suites.map(item => ({ ...item, type: 'suite' })),
+      ...newsletters.map(item => ({ ...item, type: 'newsletter' }))
+    ].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+    // Distribution Data for Pie Chart
+    const distribution = [
+      { name: 'Contacts', value: contacts.length, color: '#3b82f6' },
+      { name: 'Services', value: services.length, color: '#10b981' },
+      { name: 'Suites', value: suites.length, color: '#f59e0b' },
+      { name: 'Newsletters', value: newsletters.length, color: '#8b5cf6' }
+    ].filter(d => d.value > 0);
+
+    // Calculate daily volumes for the last 7 days line chart
+    const volumeByDay = {};
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const dayLabel = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      volumeByDay[dayLabel] = { name: dayLabel, Leads: 0 };
+    }
+
+    allItems.forEach(item => {
+      const dayLabel = new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      if (volumeByDay[dayLabel]) {
+        volumeByDay[dayLabel].Leads += 1;
+      }
+    });
+
+    const timeline = Object.values(volumeByDay);
+
+    // Filter counts
+    const requiresAction = allItems.filter(item => ['Unread', 'Pending', 'Needs Review'].includes(item.status)).length;
+    const resolved = allItems.filter(item => ['Resolved', 'Replied', 'Active'].includes(item.status)).length;
+
+    return {
+      totalLeads: allItems.length,
+      requiresAction,
+      resolved,
+      recentActivity: allItems.slice(0, 5),
+      distribution,
+      timeline
+    };
   }
 };
